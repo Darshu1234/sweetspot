@@ -1,9 +1,9 @@
 import unittest
 
 import gtfs
-from closures import closed_rides, parse_down
-from graph import build_graph
-from main import find_route
+from subway_half.closures import closed_rides, parse_down
+from subway_half.graph import build_graph
+from subway_half.main import find_route
 
 
 def toy_feed(rides):

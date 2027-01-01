@@ -5,7 +5,7 @@
 """
 from collections import defaultdict
 
-from graph import is_down
+from subway_half.graph import is_down
 
 
 def find_on_line(feed, line, text):

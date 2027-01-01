@@ -8,9 +8,9 @@
 import argparse
 
 import gtfs
-from closures import parse_down
-from dijkstra import shortest_path
-from graph import build_graph
+from subway_half.closures import parse_down
+from subway_half.dijkstra import shortest_path
+from subway_half.graph import build_graph
 
 TEST_TRIPS = [("M13", "A32"), ("M13", "A41")]  # Lorimer St (J/M) to W 4 St, Jay St
 

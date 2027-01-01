@@ -2,9 +2,9 @@
 import unittest
 
 import gtfs
-from dijkstra import shortest_path
-from graph import Edge, build_graph
-from main import TEST_TRIPS, find_route, find_station
+from subway_half.dijkstra import shortest_path
+from subway_half.graph import Edge, build_graph
+from subway_half.main import TEST_TRIPS, find_route, find_station
 
 
 class DijkstraTest(unittest.TestCase):

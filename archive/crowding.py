@@ -25,7 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import gtfs
-from graph import distance_m
+from subway_half.graph import distance_m
 
 API = "https://data.ny.gov/resource/28vm-gjqr.json"
 DAYS = [f"2026-10-0{d}" for d in range(5, 10)]  # the dataset's stand-in for October's weekdays

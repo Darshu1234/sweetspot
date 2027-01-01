@@ -80,6 +80,7 @@ def to_miles(lon, lat):
 
 
 def main():
+    DATA.mkdir(exist_ok=True)
     zones = json.loads(fetch(ZONES_URL, DATA / "taxi_zones.geojson")
                        .read_text(encoding="utf-8"))["features"]
     trips = fetch(TRIPS_URL, DATA / f"uber_lyft_{MONTH}.parquet")

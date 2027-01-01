@@ -21,9 +21,9 @@ from dataclasses import astuple, dataclass
 from pathlib import Path
 
 import gtfs
-from closures import parse_down
-from graph import build_graph
-from main import find_route, find_station
+from subway_half.closures import parse_down
+from subway_half.graph import build_graph
+from subway_half.main import find_route, find_station
 
 DATA = Path(__file__).parent / "data"
 PERIOD = "weekday 16-20"

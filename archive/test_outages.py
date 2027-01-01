@@ -1,7 +1,7 @@
 """Run with: python -m unittest"""
 import unittest
 
-from outages import summarize, suspended_lines
+from archive.outages import summarize, suspended_lines
 
 
 def alert(time, label, header, n=0, lines="J | M"):

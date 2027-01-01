@@ -1,6 +1,6 @@
 import unittest
 
-from options import Option, worth_showing
+from archive.options import Option, worth_showing
 
 
 class OptionsTest(unittest.TestCase):
