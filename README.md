@@ -11,15 +11,22 @@ Living in NYC, I've noticed Ubers are super expensive, but if I ride the subway 
 
 ## Where it's at
 
-The first pricing model is working. It's a linear regression solved with the normal equation, for trips starting in Brooklyn or Manhattan. It uses miles, minutes, whether the trip starts in Manhattan, and a separate price per minute for Manhattan.
+Two pricing models are working, both for trips starting in Brooklyn or Manhattan. They're trained on October 1-24, 2026 and tested on October 25-31, which they never saw.
 
-- Trained on October 1-24, 2026 and tested on October 25-31, which it never saw.
-- Typical error (RMSE) on the test week: **$15.33**.
-- For the same distance, an extra minute adds about $0.69 to a trip starting in Brooklyn and $1.00 to one starting in Manhattan.
+| Model | Inputs | Typical error (RMSE) on the test week |
+|---|---|---|
+| Linear regression | miles, minutes, starts in Manhattan, minutes x Manhattan | $15.33 |
+| Neural net | miles, minutes, starts in Manhattan | **$15.16** |
 
-It uses each ride's actual miles and minutes, which you only know afterward. The finished tool will need estimates instead.
+**The regression** is solved with the normal equation. It found that, for the same distance, an extra minute adds about $0.69 to a trip starting in Brooklyn and $1.00 to one starting in Manhattan.
 
-**Next:** a neural net that has to beat $15.33, then a map of what an Uber to your destination costs from each neighborhood, then the subway routing.
+**The neural net** has one layer of 16 neurons, built in PyTorch. Before that, I trained a single neuron from scratch with gradient descent (`neuron.py`) to understand how the learning works.
+
+The net only barely wins, because it gets the same facts as the regression. Better inputs should help more than a bigger model.
+
+Both use each ride's actual miles and minutes, which you only know afterward. The finished tool will need estimates instead.
+
+**Next:** teach the net the exact start and end neighborhoods, then make a map of what an Uber to your destination costs from each neighborhood, then the subway routing.
 
 ## Run it
 
@@ -30,13 +37,17 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python uber_trips.py
 .venv\Scripts\python fit.py
+.venv\Scripts\python net.py
 ```
 
-`uber_trips.py` downloads about 550 MB of trip records and builds the table that `fit.py` learns from.
+`uber_trips.py` downloads about 550 MB of trip records and builds the table that both models learn from.
 
 ## What's here
 
-- `fit.py`: the pricing model
+- `fit.py`: the linear regression
+- `net.py`: the neural net
+- `neuron.py`: one neuron trained by hand on three trips
+- `sandbox.py`: small PyTorch experiments
 - `look.py`: a small script for exploring the data
 - `uber_trips.py`, `uber_prices.py`, `gtfs.py`: download and clean the data
 - `subway_half/`: an earlier version of the subway routing, which I plan to rewrite
