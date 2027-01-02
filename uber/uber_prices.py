@@ -1,6 +1,6 @@
 """Build tables of typical Uber prices and ride times from past NYC trips.
 
-  .venv/Scripts/python uber_prices.py
+  .venv/Scripts/python -m uber.uber_prices
 
 Source: NYC TLC high-volume for-hire trip records, one month, Uber only.
 These are ESTIMATES from what past riders paid, not live quotes. The city
@@ -27,7 +27,7 @@ import gtfs
 
 MONTH = "2026-10"
 MIN_TRIPS = 10
-DATA = Path(__file__).parent / "data"
+DATA = Path(__file__).parent.parent / "data"
 TRIPS_URL = f"https://d37ci6vzurychx.cloudfront.net/trip-data/fhvhv_tripdata_{MONTH}.parquet"
 ZONES_URL = "https://data.cityofnewyork.us/resource/8meu-9t5y.geojson?$limit=1000"
 

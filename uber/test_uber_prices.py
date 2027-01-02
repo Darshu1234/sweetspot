@@ -1,7 +1,7 @@
-"""Run with: .venv/Scripts/python -m unittest"""
+"""Run with: .venv/Scripts/python -m unittest uber.test_uber_prices"""
 import unittest
 
-from uber_prices import find_zone
+from uber.uber_prices import find_zone
 
 SQUARE = [[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]]
 HOLE = [[1, 1], [2, 1], [2, 2], [1, 2], [1, 1]]

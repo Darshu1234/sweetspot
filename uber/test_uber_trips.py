@@ -1,8 +1,8 @@
-"""Run with: .venv/Scripts/python -m unittest"""
+"""Run with: .venv/Scripts/python -m unittest uber.test_uber_trips"""
 import math
 import unittest
 
-from uber_trips import center, to_miles
+from uber.uber_trips import center, to_miles
 
 
 class DistanceTest(unittest.TestCase):

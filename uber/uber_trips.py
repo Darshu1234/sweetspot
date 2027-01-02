@@ -1,6 +1,6 @@
 """Build one clean table of past Uber trips, for fitting a price model.
 
-  .venv/Scripts/python uber_trips.py
+  .venv/Scripts/python -m uber.uber_trips
 
 data/uber_trips.parquet, one row per trip:
   pickup              date and time, New York
@@ -24,7 +24,7 @@ import math
 
 import duckdb
 
-from uber_prices import DATA, KEEP, MONTH, PRICE, TRIPS_URL, ZONES_URL, fetch
+from uber.uber_prices import DATA, KEEP, MONTH, PRICE, TRIPS_URL, ZONES_URL, fetch
 
 WEATHER_URL = (
     "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=NYC&data=p01i"
